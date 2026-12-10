@@ -1,0 +1,53 @@
+{
+  "name": "vanilla-command-palette",
+  "version": "1.0.0",
+  "description": "Zero-dependency Ctrl+K / Cmd+K command palette in pure HTML, CSS, and Vanilla JS with fuzzy search, keyboard navigation, and ARIA accessibility.",
+  "keywords": [
+    "command-palette",
+    "cmd-k",
+    "ctrl-k",
+    "vanilla-js",
+    "html",
+    "css",
+    "fuzzy-search",
+    "accessibility",
+    "zero-dependencies"
+  ],
+  "homepage": "https://dusanpudar.github.io/vanilla-command-palette/",
+  "bugs": {
+    "url": "https://github.com/dusanpudar/vanilla-command-palette/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dusanpudar/vanilla-command-palette.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Dušan Pudar",
+    "url": "https://pudar.me"
+  },
+  "type": "module",
+  "main": "./dist/command-palette.cjs",
+  "module": "./dist/command-palette.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/command-palette.mjs",
+      "require": "./dist/command-palette.cjs"
+    },
+    "./style.css": "./dist/command-palette.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node --test test/index.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
