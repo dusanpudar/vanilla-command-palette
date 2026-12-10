@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img" aria-label="vanilla-command-palette preview">
+  <style>
+    .bg { fill: #17191c; }
+    .surface { fill: #24272b; }
+    .bar { fill: #1f2227; }
+    .border { fill: none; stroke: #2c3138; stroke-width: 1; }
+    .accent { fill: #c5f467; }
+    .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f3f4f2; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .muted { fill: #8b949e; }
+    .kbd-bg { fill: #1b1e21; stroke: #30363d; stroke-width: 1; }
+
+    @keyframes pulse { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor { animation: pulse 1s step-end infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="279" rx="14"/>
+  <rect class="border" x="0.5" y="0.5" width="879" height="279" rx="14"/>
+
+  <!-- Left copy -->
+  <text class="text mono" x="48" y="64" font-size="12" fill="#c5f467">dusanpudar/vanilla-command-palette</text>
+  <text class="text" x="48" y="106" font-size="30" font-weight="700" letter-spacing="-0.8">Ctrl+K Command Menu</text>
+  <text class="text muted" x="48" y="138" font-size="14.5">Zero-dependency HTML, CSS &amp; Vanilla JS</text>
+  <text class="text muted" x="48" y="162" font-size="14.5">Fuzzy search · Keyboard nav · ARIA · &lt; 4 KB</text>
+
+  <rect class="surface" x="48" y="196" width="126" height="32" rx="999"/>
+  <text class="text mono" x="111" y="216" font-size="12" text-anchor="middle" fill="#c5f467">3 Themes</text>
+  <rect class="surface" x="184" y="196" width="144" height="32" rx="999"/>
+  <text class="text mono" x="256" y="216" font-size="12" text-anchor="middle">ESM / CJS / IIFE</text>
+
+  <!-- Right mockup modal -->
+  <rect class="bg" x="424" y="26" width="416" height="228" rx="12" stroke="#30363d" stroke-width="1"/>
+  <path class="bar" d="M424.5 38 A11.5 11.5 0 0 1 436 26.5 H828 A11.5 11.5 0 0 1 839.5 38 V70 H424.5 Z"/>
+  <line x1="424" y1="70" x2="840" y2="70" stroke="#2c3138" stroke-width="1"/>
+
+  <text class="text mono" x="444" y="53" font-size="13">proj</text>
+  <rect class="cursor" x="478" y="40" width="2" height="16" fill="#c5f467"/>
+  <rect class="kbd-bg" x="790" y="38" width="32" height="20" rx="5"/>
+  <text class="text mono muted" x="806" y="52" font-size="11" text-anchor="middle">Esc</text>
+
+  <!-- Active row -->
+  <rect class="surface" x="436" y="84" width="392" height="48" rx="9"/>
+  <rect x="448" y="96" width="24" height="24" rx="6" fill="#17191c" stroke="#c5f467" stroke-width="1"/>
+  <text class="text mono" x="460" y="112" font-size="11" text-anchor="middle" fill="#c5f467">&lt;/&gt;</text>
+  <text class="text" x="484" y="106" font-size="13.5" font-weight="600"><tspan fill="#c5f467">Proj</tspan>ects</text>
+  <text class="text muted" x="484" y="122" font-size="11.5">Browse 20 shipped web &amp; product builds</text>
+  <rect class="kbd-bg" x="774" y="98" width="20" height="20" rx="5"/>
+  <rect class="kbd-bg" x="798" y="98" width="20" height="20" rx="5"/>
+  <text class="text mono muted" x="784" y="112" font-size="10.5" text-anchor="middle">G</text>
+  <text class="text mono muted" x="808" y="112" font-size="10.5" text-anchor="middle">P</text>
+
+  <!-- Second row -->
+  <rect x="448" y="150" width="24" height="24" rx="6" fill="#24272b"/>
+  <text class="text" x="484" y="160" font-size="13.5" font-weight="500">Create New <tspan fill="#c5f467">Proj</tspan>ect</text>
+  <text class="text muted" x="484" y="176" font-size="11.5">Initialize a blank workspace</text>
+  <rect class="kbd-bg" x="798" y="152" width="20" height="20" rx="5"/>
+  <text class="text mono muted" x="808" y="166" font-size="10.5" text-anchor="middle">N</text>
+
+  <!-- Modal footer -->
+  <line x1="424" y1="216" x2="840" y2="216" stroke="#2c3138" stroke-width="1"/>
+  <text class="text mono muted" x="442" y="238" font-size="11">↑↓ navigate · ↵ select · Esc close</text>
+  <text class="text mono muted" x="822" y="238" font-size="11" text-anchor="end">2 results</text>
+</svg>
