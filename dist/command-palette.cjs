@@ -356,8 +356,13 @@ class CommandPalette {
     this.root.classList.remove("is-open");
     this.root.hidden = true;
 
-    if (this.lastFocused && typeof this.lastFocused.focus === "function") {
-      this.lastFocused.focus();
+    const target = this.lastFocused;
+    this.lastFocused = null;
+    if (target && typeof target.focus === "function") {
+      // Defer focus restore past the triggering Enter key cycle so a focused button cannot re-open
+      requestAnimationFrame(() => {
+        if (!this.isOpen) target.focus();
+      });
     }
     if (this.onClose) this.onClose();
   }

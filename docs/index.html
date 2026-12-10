@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vanilla-command-palette — Ctrl+K / Cmd+K in Pure HTML, CSS &amp; JS</title>
+  <meta name="description" content="Zero-dependency Ctrl+K / Cmd+K command palette with fuzzy search, keyboard navigation, and ARIA accessibility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="./command-palette.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrapper header-bar">
+      <a class="brand" href="./">
+        <span class="brand-name">vanilla-command-palette</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="trigger-pill" id="header-trigger">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Search commands...</span>
+          <kbd id="shortcut-hint">Ctrl+K</kbd>
+        </button>
+        <a class="nav-link" href="https://github.com/dusanpudar/vanilla-command-palette" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-accent" href="https://pudar.me/" target="_blank" rel="noopener noreferrer">
+          <span>pudar.me</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrapper main">
+    <section class="intro">
+      <div class="intro-eyebrow">
+        <span>Zero dependencies</span>
+        <span class="dot-sep" aria-hidden="true"></span>
+        <span>Pure HTML, CSS &amp; JS</span>
+        <span class="dot-sep" aria-hidden="true"></span>
+        <span>ARIA + Focus Trap</span>
+      </div>
+      <h1>Fast <code>Ctrl+K</code> command menu,<br>zero frameworks.</h1>
+      <p class="intro-sub">
+        Subsequence fuzzy search with match highlighting, full keyboard navigation, and CSS variable theming — drop two files into any static or server-rendered site.
+      </p>
+      <div class="intro-cta">
+        <button type="button" class="btn-accent btn-lg" id="hero-open">
+          <span>Open Command Palette</span>
+          <kbd class="cta-kbd" id="hero-kbd">Ctrl+K</kbd>
+        </button>
+        <button type="button" class="btn-ghost" data-prefill="proj">Try query &ldquo;proj&rdquo;</button>
+        <button type="button" class="btn-ghost" data-prefill="pdf">Try keyword &ldquo;pdf&rdquo;</button>
+      </div>
+    </section>
+
+    <section class="studio" aria-label="Interactive configuration studio">
+      <div class="studio-top">
+        <div class="control-block">
+          <span class="control-label">Theme</span>
+          <div class="segmented" role="group" aria-label="Palette theme">
+            <button type="button" class="seg-btn is-active" data-theme="dark">Graphite</button>
+            <button type="button" class="seg-btn" data-theme="midnight">Midnight</button>
+            <button type="button" class="seg-btn" data-theme="light">Light</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Command Preset</span>
+          <div class="segmented" role="group" aria-label="Command set preset">
+            <button type="button" class="seg-btn is-active" data-preset="portfolio">Portfolio</button>
+            <button type="button" class="seg-btn" data-preset="saas">SaaS App</button>
+            <button type="button" class="seg-btn" data-preset="docs">Docs</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="pane pane-commands">
+          <div class="pane-head">
+            <h2>Active Commands</h2>
+            <span class="pane-meta" id="preset-count">0 items</span>
+          </div>
+          <div class="command-preview-list" id="command-preview-list"></div>
+
+          <div class="event-log-wrap">
+            <div class="pane-head">
+              <h3>Callback Log</h3>
+              <button type="button" class="copy-link" id="clear-log-btn">Clear</button>
+            </div>
+            <ul class="event-log" id="event-log" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <div class="pane pane-code">
+          <div class="pane-head">
+            <h2>Drop-in Usage</h2>
+            <button type="button" class="copy-link" id="copy-code-btn">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span>Copy snippet</span>
+            </button>
+          </div>
+          <pre id="live-code" class="code-block"></pre>
+
+          <div class="kbd-grid" aria-label="Supported keyboard shortcuts">
+            <div class="kbd-card">
+              <span class="kbd-keys"><kbd>Ctrl</kbd> + <kbd>K</kbd></span>
+              <span class="kbd-desc">Toggle palette (<code>Cmd+K</code> on Mac)</span>
+            </div>
+            <div class="kbd-card">
+              <span class="kbd-keys"><kbd>&uarr;</kbd> <kbd>&darr;</kbd></span>
+              <span class="kbd-desc">Circular wrap-around navigation</span>
+            </div>
+            <div class="kbd-card">
+              <span class="kbd-keys"><kbd>Home</kbd> <kbd>End</kbd></span>
+              <span class="kbd-desc">Jump to first or last match</span>
+            </div>
+            <div class="kbd-card">
+              <span class="kbd-keys"><kbd>Enter</kbd> / <kbd>Esc</kbd></span>
+              <span class="kbd-desc">Execute command or restore focus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrapper footer">
+    <span>MIT License &middot; Zero runtime dependencies</span>
+    <span>Built by <a href="https://pudar.me/" target="_blank" rel="noopener noreferrer">Dušan Pudar</a></span>
+  </footer>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
