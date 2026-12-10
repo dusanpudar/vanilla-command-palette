@@ -130,6 +130,27 @@
   scrollbar-color: rgba(243, 244, 242, 0.2) transparent;
 }
 
+.vcp-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vcp-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vcp-list::-webkit-scrollbar-thumb {
+  background: rgba(243, 244, 242, 0.18);
+  border-radius: 999px;
+}
+
+[data-vcp-theme="light"] .vcp-list {
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+}
+
+[data-vcp-theme="light"] .vcp-list::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
+
 .vcp-group {
   padding: 8px 10px 5px;
   font-size: 11px;
