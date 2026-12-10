@@ -14,7 +14,7 @@
   --vcp-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   --vcp-radius: 16px;
   --vcp-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --vcp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --vcp-mono: var(--vcp-font);
 
   color-scheme: dark;
   position: fixed;
@@ -255,6 +255,7 @@
   color: var(--vcp-muted);
   font-family: var(--vcp-mono);
   font-size: 11px;
+  font-weight: 600;
   line-height: 1.25;
 }
 
