@@ -13,7 +13,7 @@ A lightweight, accessible command menu with subsequence fuzzy search, safe `<mar
 ![Accessibility: ARIA + Focus Trap](https://img.shields.io/badge/a11y-ARIA%20%2B%20focus%20trap-C5F467?labelColor=17191C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-F3F4F2?labelColor=17191C)
 
-[Live Playground](https://dusanpudar.github.io/vanilla-command-palette/) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
+[Live Playground](https://pudar.me/vanilla-command-palette/) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
 
 </div>
 
