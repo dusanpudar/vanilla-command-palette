@@ -8,10 +8,10 @@
 
 A lightweight, accessible command menu with subsequence fuzzy search, safe `<mark>` match highlighting, keyboard navigation, and three CSS-variable themes. Built for static sites and strict Content Security Policy environments.
 
-[![CI](https://github.com/dusanpudar/vanilla-command-palette/actions/workflows/ci.yml/badge.svg)](https://github.com/dusanpudar/vanilla-command-palette/actions/workflows/ci.yml)
-![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-C5F467?labelColor=17191C)
-![Accessibility: ARIA + Focus Trap](https://img.shields.io/badge/a11y-ARIA%20%2B%20focus%20trap-C5F467?labelColor=17191C)
-![License: MIT](https://img.shields.io/badge/license-MIT-F3F4F2?labelColor=17191C)
+[![CI](https://github.com/dusanpudar/vanilla-command-palette/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/dusanpudar/vanilla-command-palette/actions/workflows/ci.yml)
+![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-c5f467?labelColor=17191c&style=flat-square)
+![Accessibility: ARIA + Focus Trap](https://img.shields.io/badge/a11y-ARIA%20%2B%20focus%20trap-c5f467?labelColor=17191c&style=flat-square)
+![License: MIT](https://img.shields.io/badge/license-MIT-f3f4f2?labelColor=17191c&style=flat-square)
 
 [Live Playground](https://pudar.me/vanilla-command-palette/) · [Changelog](./CHANGELOG.md) · [Security Policy](./SECURITY.md)
 
