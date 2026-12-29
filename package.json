@@ -1,5 +1,5 @@
 {
-  "name": "vanilla-command-palette",
+  "name": "@dusanpudar/vanilla-command-palette",
   "version": "1.0.0",
   "description": "Zero-dependency Ctrl+K / Cmd+K command palette in pure HTML, CSS, and Vanilla JS with fuzzy search, keyboard navigation, and ARIA accessibility.",
   "keywords": [
@@ -49,5 +49,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
