@@ -62,6 +62,38 @@ test("nextIndex wraps around cleanly in both directions", () => {
   assert.equal(nextIndex(0, 1, 0), -1);
 });
 
+test("filterCommands ignores null/non-object entries without throwing", () => {
+  const dirty = [null, undefined, "bad", { id: "ok", title: "Settings" }];
+  assert.equal(filterCommands(dirty, "").length, 1);
+  const hits = filterCommands(dirty, "set");
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].command.id, "ok");
+});
+
+test("_handleGlobalKeyDown ignores events with missing key and handles Ctrl+K / Escape", () => {
+  let toggled = 0;
+  let closed = 0;
+  let prevented = 0;
+  const fakePalette = {
+    isOpen: false,
+    toggle: () => { toggled += 1; fakePalette.isOpen = !fakePalette.isOpen; },
+    close: () => { closed += 1; fakePalette.isOpen = false; },
+  };
+  const handler = CommandPalette.prototype._handleGlobalKeyDown;
+
+  // Autofill / synthetic event without e.key should not throw
+  handler.call(fakePalette, { ctrlKey: true, preventDefault: () => { prevented += 1; } });
+  assert.equal(toggled, 0);
+
+  handler.call(fakePalette, { ctrlKey: true, key: "K", preventDefault: () => { prevented += 1; } });
+  assert.equal(toggled, 1);
+  assert.equal(fakePalette.isOpen, true);
+
+  handler.call(fakePalette, { key: "Escape", preventDefault: () => { prevented += 1; } });
+  assert.equal(closed, 1);
+  assert.equal(prevented, 2);
+});
+
 test("CommonJS bundle exports identical API", () => {
   assert.equal(typeof cjs.CommandPalette, "function");
   assert.equal(typeof cjs.createCommandPalette, "function");
