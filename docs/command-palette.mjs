@@ -110,7 +110,9 @@ export function highlightMatch(text, indices) {
  * @returns {Array<{ command: object, score: number, titleIndices: number[] }>}
  */
 export function filterCommands(commands, query) {
-  const list = Array.isArray(commands) ? commands : [];
+  const list = (Array.isArray(commands) ? commands : []).filter(
+    (c) => c && typeof c === "object"
+  );
   const q = String(query ?? "").trim();
 
   if (!q) {
@@ -383,10 +385,11 @@ export class CommandPalette {
   }
 
   _handleGlobalKeyDown(e) {
-    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+    const key = typeof e?.key === "string" ? e.key.toLowerCase() : "";
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && key === "k") {
       e.preventDefault();
       this.toggle();
-    } else if (this.isOpen && e.key === "Escape") {
+    } else if (this.isOpen && key === "escape") {
       e.preventDefault();
       this.close();
     }

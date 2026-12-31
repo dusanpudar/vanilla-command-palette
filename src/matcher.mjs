@@ -110,7 +110,9 @@ export function highlightMatch(text, indices) {
  * @returns {Array<{ command: object, score: number, titleIndices: number[] }>}
  */
 export function filterCommands(commands, query) {
-  const list = Array.isArray(commands) ? commands : [];
+  const list = (Array.isArray(commands) ? commands : []).filter(
+    (c) => c && typeof c === "object"
+  );
   const q = String(query ?? "").trim();
 
   if (!q) {
